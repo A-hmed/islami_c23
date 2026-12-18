@@ -1,5 +1,5 @@
-import 'dart:ui';
 
+import 'package:flutter/material.dart';
 import 'package:islami_c23/utils/app_colors.dart';
 
 abstract final class AppTextStyles {
