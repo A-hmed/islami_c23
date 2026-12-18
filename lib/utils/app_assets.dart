@@ -1,4 +1,4 @@
-abstract final class Appassets {
+abstract final class AppAssets {
   static const String _basePath = 'assets/images';
 
   // Backgrounds & Splash
