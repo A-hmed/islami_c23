@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islami_c23/ui/screens/splash/splash_screen.dart';
+import 'package:islami_c23/utils/app_colors.dart';
 
 void main() {
   runApp(const MyApp());
