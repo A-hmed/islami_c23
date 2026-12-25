@@ -15,7 +15,7 @@ class MainTabsScreen extends StatefulWidget {
 }
 
 class _MainTabsScreenState extends State<MainTabsScreen> {
-  int selectedIndex = 0;
+  int selectedIndex = 1;
   List<Widget> tabs = [
     QuranTab(),
     HadethTab(),

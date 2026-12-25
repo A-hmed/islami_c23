@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:islami_c23/ui/screens/main_tabs/tabs/quran/sura_row.dart';
 import 'package:islami_c23/utils/app_assets.dart';
 import 'package:islami_c23/utils/app_colors.dart';
+import 'package:islami_c23/utils/app_constants.dart';
 import 'package:islami_c23/utils/app_text_styles.dart';
 
 class QuranTab extends StatefulWidget {
@@ -28,7 +30,7 @@ class _QuranTabState extends State<QuranTab> {
           SizedBox(height: 20),
           buildSearchTextField(),
           SizedBox(height: 20),
-          buildMostRecentSuras(),
+          // buildMostRecentSuras(),
           SizedBox(height: 20),
           Text("Suras list", style: AppTextStyles.whiteBold14),
           SizedBox(height: 20),
@@ -42,39 +44,17 @@ class _QuranTabState extends State<QuranTab> {
     return Expanded(
       child: ListView.builder(
         itemBuilder: (context, index) {
-          return Column(
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(AppAssets.icNumbersFrame),
-                      ),
-                    ),
-                    child: Text("133", style: AppTextStyles.whiteBold16),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("Al-FatihaAl", style: AppTextStyles.whiteBold16),
-                        SizedBox(height: 6),
-                        Text("7 Verses", style: AppTextStyles.whiteBold14),
-                      ],
-                    ),
-                  ),
-                  Text("الفاتحه", style: AppTextStyles.whiteBold16),
-                ],
-              ),
-              Divider(),
-            ],
+          return SuraRow(
+            sura: SuraDM(
+              AppConstants.englishSuraNames[index],
+              AppConstants.arabicSuraNames[index],
+              AppConstants.ayaNumbers[index],
+              index,
+            ),
           );
         },
         padding: EdgeInsets.zero,
-        itemCount: 50,
+        itemCount: AppConstants.arabicSuraNames.length,
       ),
     );
   }
